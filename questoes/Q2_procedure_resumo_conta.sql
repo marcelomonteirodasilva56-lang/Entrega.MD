@@ -29,7 +29,25 @@ CREATE PROCEDURE resumo_conta(IN  p_conta    INT,
                               OUT p_qtd      INT)
 BEGIN
 
-  -- escreva aqui
+    -- Somar os créditos da conta
+  SELECT IFNULL(SUM(valor), 0)
+  INTO p_creditos
+  FROM movimentacoes
+  WHERE id_conta = p_conta
+    AND tipo = 'credito';
+
+  -- Somar os débitos da conta
+  SELECT IFNULL(SUM(valor), 0)
+  INTO p_debitos
+  FROM movimentacoes
+  WHERE id_conta = p_conta
+    AND tipo = 'debito';
+
+  -- Contar as movimentações da conta
+  SELECT COUNT(*)
+  INTO p_qtd
+  FROM movimentacoes
+  WHERE id_conta = p_conta;
 
 END $$
 DELIMITER ;

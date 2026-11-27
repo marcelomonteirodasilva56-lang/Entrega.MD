@@ -34,7 +34,40 @@ BEGIN
     RESIGNAL;
   END;
 
-  -- escreva aqui (validação, START TRANSACTION, ..., COMMIT)
+  
+  IF p_taxa <= 0 THEN
+    SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'Taxa inválida';
+  END IF;
+
+  
+  START TRANSACTION;
+
+  -- 3. Contar quantas contas receberão rendimento
+  SELECT COUNT(*)
+  INTO p_qtd
+  FROM contas
+  WHERE status = 'ATIVA'
+    AND saldo > 0;
+
+  
+  INSERT INTO movimentacoes (id_conta, tipo, valor, descricao)
+  SELECT id_conta,
+         'credito',
+         ROUND(saldo * p_taxa / 100, 2),
+         'Rendimento'
+  FROM contas
+  WHERE status = 'ATIVA'
+    AND saldo > 0;
+
+  
+  UPDATE contas
+  SET saldo = saldo + ROUND(saldo * p_taxa / 100, 2)
+  WHERE status = 'ATIVA'
+    AND saldo > 0;
+
+  
+  COMMIT;
 
 END $$
 DELIMITER ;

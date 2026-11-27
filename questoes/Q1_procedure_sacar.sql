@@ -29,7 +29,43 @@ BEGIN
   DECLARE v_saldo  DECIMAL(10,2);
   DECLARE v_status VARCHAR(10);
 
-  -- escreva aqui
+     -- 1. Verificar se o valor é maior que zero
+    IF p_valor <= 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Valor inválido';
+    END IF;
+
+    -- 2. Verificar se a conta existe
+    SELECT saldo, status
+    INTO v_saldo, v_status
+    FROM contas
+    WHERE id_conta = p_conta;
+
+    IF v_saldo IS NULL THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Conta não encontrada';
+    END IF;
+
+    -- 3. Verificar se a conta está ativa
+    IF v_status <> 'ATIVA' THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Conta bloqueada';
+    END IF;
+
+    -- 4. Verificar se o saldo é suficiente
+    IF v_saldo < p_valor THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Saldo insuficiente';
+    END IF;
+
+    -- 5. Diminuir o saldo da conta
+    UPDATE contas
+    SET saldo = saldo - p_valor
+    WHERE id_conta = p_conta;
+
+    -- 6. Registrar o saque na tabela movimentacoes
+    INSERT INTO movimentacoes (id_conta, tipo, valor, descricao)
+    VALUES (p_conta, 'debito', p_valor, 'Saque');
 
 END $$
 DELIMITER ;
