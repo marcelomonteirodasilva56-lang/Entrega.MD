@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Atividade-04 · Questão 4 (2,0) – Trigger trg_mov_bi (BEFORE INSERT)
--- Aluno(s): ____________________________________________________________
+-- Aluno(s): Lourimar de Oliveira Moura , Marcelo Monteiro da Silva
 -- =====================================================================
 -- Crie o trigger trg_mov_bi, que dispara ANTES de cada INSERT em
 -- movimentacoes e arruma/valida a linha que vai entrar (NEW):

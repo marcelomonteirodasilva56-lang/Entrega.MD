@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Atividade-04 · Questão 2 (2,0) – Procedure resumo_conta (parâmetros OUT)
--- Aluno(s): ____________________________________________________________
+-- Aluno(s): Lourimar de Oliveira Moura , Marcelo Monteiro da Silva
 -- =====================================================================
 -- Crie a procedure
 --   resumo_conta(IN  p_conta    INT,

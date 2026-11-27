@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Atividade-04 · Questão 3 (2,0) – Procedure aplicar_rendimento (transação)
--- Aluno(s): ____________________________________________________________
+-- Aluno(s): Lourimar de Oliveira Moura , Marcelo Monteiro da Silva
 -- =====================================================================
 -- Crie a procedure
 --   aplicar_rendimento(IN p_taxa DECIMAL(5,2), OUT p_qtd INT)

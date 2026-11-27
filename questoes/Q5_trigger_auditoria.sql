@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Atividade-04 · Questão 5 (2,0) – Trigger trg_contas_au (AFTER UPDATE)
--- Aluno(s): ____________________________________________________________
+-- Aluno(s):  Lourimar de Oliveira Moura , Marcelo Monteiro da Silva
 -- =====================================================================
 -- O banco precisa guardar o histórico de todas as mudanças de saldo.
 -- Crie o trigger trg_contas_au, que dispara DEPOIS de cada UPDATE em

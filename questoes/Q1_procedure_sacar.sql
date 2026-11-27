@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Atividade-04 · Questão 1 (2,0) – Procedure sacar
--- Aluno(s): ____________________________________________________________
+-- Aluno(s): Lourimar de Oliveira Moura , Marcelo Monteiro da Silva
 -- =====================================================================
 -- Crie a procedure  sacar(IN p_conta INT, IN p_valor DECIMAL(10,2))
 -- que faz um saque na conta p_conta.
